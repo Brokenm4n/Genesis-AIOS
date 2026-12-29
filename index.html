@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genesis Aeon — A voice-first Linux desktop</title>
+<meta name="description" content="Explore Genesis Aeon through desktop screenshots, five video demos, a searchable development history and the roadmap to version 1.0.">
+<meta property="og:image" content="https://brokenm4n.github.io/Genesis-AIOS/genesis-aeon.png">
+<link rel="icon" href="mark.svg">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font:16px/1.6 system-ui,sans-serif;color:#16152b;--p:#6041d7;--muted:#565970;--rule:#dfdfed}
+a{color:inherit;text-decoration:none}a:hover{color:var(--p)}button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #2791e4;outline-offset:4px}
+.wrap{width:min(89%,1240px);margin:auto}header{position:sticky;top:0;z-index:5;background:#fffffff5;backdrop-filter:blur(14px);border-bottom:1px solid #eeeefa}
+header .wrap,nav,.brand,.row,.controls,.action,.links,footer .wrap{display:flex;align-items:center}
+header .wrap,footer .wrap,.row{justify-content:space-between;gap:18px}header .wrap{height:76px}.brand{gap:10px;font-size:24px;font-weight:700;letter-spacing:-1px}.brand img{width:42px}
+nav{gap:clamp(18px,3vw,48px);font-size:15px;font-weight:500}nav a{padding:8px 0}
+.repo,.action{border-radius:30px;font-size:15px;font-weight:600;padding:11px 21px;border:1px solid #d3d2e4}.repo{padding:8px 18px}.repo:hover,.action:hover,.controls button:hover{border-color:var(--p);color:var(--p)}
+.hero{background:radial-gradient(ellipse at 94% 25%,#d4effe 0%,transparent 41%),radial-gradient(ellipse at 70% 73%,#e0d6ff,transparent 53%),linear-gradient(118deg,#fff,#f7f5ff 53%,#f4f7ff)}
+.hero .wrap{display:grid;grid-template-columns:42% 55%;gap:3%;align-items:center;padding:clamp(68px,7.6vw,125px) 0}
+.label{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--p)}
+.label:before{content:'';width:7px;height:7px;border-radius:100%;background:currentColor;box-shadow:0 0 0 4px #8778ee1f;margin-left:4px}
+h1,h2,h3,p,figure{margin:0}h1,h2{line-height:1.06;letter-spacing:-.055em;font-weight:670}h1{font-size:clamp(46px,5.5vw,80px);margin:23px 0}
+h1 span{background:linear-gradient(103deg,#6638da,#4962e9 55%,#1b799f);color:transparent;background-clip:text}
+p{color:var(--muted);max-width:62ch}.intro{font-size:clamp(17px,1.4vw,20px);max-width:38ch}
+.links{gap:12px;flex-wrap:wrap;margin:30px 0 18px}.action{gap:10px}.primary{color:white;background:var(--p);border-color:var(--p)}.primary:hover{background:#4723be;color:white}
+small{color:var(--muted);font-size:13px}.shot{display:block;position:relative;border-radius:16px;overflow:hidden;box-shadow:0 24px 58px -24px #29205780;width:100%}.shot img{width:100%;display:block;aspect-ratio:16/9}.expand{position:absolute;right:15px;bottom:15px;border:1px solid #ffffff60;background:#101027a8;color:white;border-radius:50%;width:36px;line-height:34px;font-size:22px}
+figcaption{margin-top:22px;font-size:14px;font-weight:600}.controls{gap:9px}.controls button,.close{border:1px solid #bfbfd9;border-radius:50%;height:36px;width:36px;font-size:19px;background:#ffffff9e}
+dialog{border:none;border-radius:15px;padding:0;width:min(95vw,1600px);background:#080815}dialog::backdrop{background:#09071aea}dialog img{display:block;width:100%;max-height:88vh;object-fit:contain}.close{position:absolute;right:14px;top:14px}
+section:not(.hero){padding:80px 0}h2{font-size:clamp(35px,4vw,54px);margin:14px 0 22px}h3{font-size:21px;line-height:1.3;letter-spacing:-.03em;margin:8px 0}
+#videos{background:#101022;color:white}#videos .label{color:#bab2ff}#videos a:hover{color:#b4adff}.more{font-weight:600;font-size:15px;color:#cbc7ff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin:18px 0 26px}.preview{position:relative;border-radius:15px;overflow:hidden;aspect-ratio:16/9;background:#262444;display:block;margin-bottom:16px}.preview img{width:100%;height:100%;object-fit:cover;transition:transform .3s}.grid a:hover img{transform:scale(1.035)}.preview b,.preview i{position:absolute;bottom:16px;text-align:center;background:#101027e0;color:white}.preview b{left:16px;border-radius:50%;width:46px;line-height:46px;font-size:20px}.preview i{right:16px;font:600 14px system-ui;padding:5px 9px;border-radius:6px}
+.episode{padding:17px 0;border-top:1px solid #ffffff26}.episode span{color:#bcbad5;font-size:14px}
+.split{display:grid;grid-template-columns:40% 53%;justify-content:space-between;align-items:start}.steps{margin:0;padding:0;list-style:none}.steps li,.milestone{display:grid;grid-template-columns:65px 1fr;gap:12px;border-top:1px solid var(--rule);padding:18px 0}.steps li:first-child{border:none;padding-top:0}.num{color:var(--p);font:600 15px/2.1 monospace}.steps h3,.milestone h3{margin:2px 0 7px}
+#changelog{background:#f6f6fc}.search{width:min(100%,350px);padding:13px 20px;background:white;border:1px solid #cccce1;border-radius:26px}.entries{margin-top:25px}.entry{border-top:1px solid var(--rule);display:grid;grid-template-columns:70px 23% 1fr;gap:10px;padding:19px 0}.entry p{max-width:none}.entry .num{line-height:1.7}.entry strong{font-size:17px}.bar{margin-top:20px;color:var(--p);font-weight:600}.bar button:hover,.more:hover,footer a:hover{text-decoration:underline}
+.milestone{grid-template-columns:70px 1fr}.milestone:last-child{border-bottom:1px solid var(--rule)}.milestone:first-child .num{background:#ece7ff;text-align:center;border-radius:16px;align-self:start}
+footer{border-top:1px solid var(--rule);padding:35px 0;font-size:14px}footer .wrap{flex-wrap:wrap}footer a{font-weight:600}
+@media(max-width:950px){.hero .wrap,.split{grid-template-columns:1fr;gap:40px}.hero .wrap{padding:58px 0}.intro{max-width:49ch}h1{font-size:clamp(52px,8vw,74px)}.hero figure{width:100%}section:not(.hero){padding:58px 0}nav{gap:16px}}
+@media(max-width:730px){header .wrap{height:auto;padding:12px 0 7px;flex-wrap:wrap;gap:5px}nav{order:3;width:100%;justify-content:space-between;font-size:13px;gap:5px}.brand{font-size:21px}.repo{padding:6px 13px;font-size:13px}html{scroll-padding-top:106px}.grid{grid-template-columns:1fr}.row:not(figcaption,.episode,.bar){display:block}.search{margin:16px 0 5px}.entry{grid-template-columns:48px 1fr}.entry p{grid-column:2}.action{padding:11px 15px;font-size:14px}.hero .wrap{padding:46px 0}.controls{gap:5px}.controls button{width:32px;height:32px}figcaption{font-size:13px}.more{display:inline-block;margin-bottom:10px}.episode span{white-space:nowrap}h3{font-size:19px}.bar{font-size:14px}.steps li,.milestone{grid-template-columns:50px 1fr}.label{font-size:11px}h1{font-size:clamp(43px,11.7vw,65px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.preview img{transition:none}}
+[hidden]{display:none!important}</style></head>
+<body id="top"><header><div class="wrap"><a class="brand" href="#top"><img src="mark.svg" alt="">Genesis</a>
+<nav aria-label="Main"><a href="#desktop">Desktop</a><a href="#videos">Videos</a><a href="#changelog">Changelog</a><a href="#roadmap">Roadmap</a></nav>
+<a class="repo" href="https://github.com/Brokenm4n/Genesis-AIOS">GitHub ↗︎</a></div></header>
+<main><section class="hero" id="desktop"><div class="wrap"><div>
+<div class="label">Aeon &nbsp; / &nbsp; Stage 137</div>
+<h1>A desktop you<br><span>can talk to.</span></h1>
+<p class="intro">Genesis is a voice-first Linux desktop. Ask it to open a file, add a task or investigate a warning that keeps coming back.</p>
+<div class="links"><a class="action primary" href="#videos">▶︎ &nbsp;Watch demos</a><a class="action" href="#inside">How it works ↓</a></div>
+<small>In development · No public installer yet</small></div>
+<figure><button class="shot" aria-label="Enlarge desktop screenshot"><img id="desktopImg" src="launcher.webp" alt="Genesis desktop with the radial launcher open" width="1920" height="1080" style="height:auto"><span class="expand" aria-hidden="true">⤢</span></button>
+<figcaption class="row"><span id="caption" aria-live="polite">01 / 02 &nbsp; · &nbsp; Radial launcher</span><div class="controls"><button aria-label="Previous screenshot">←</button><button aria-label="Next screenshot">→</button></div></figcaption></figure></div></section>
+<dialog aria-label="Desktop screenshot"><img alt=""><button aria-label="Close screenshot" class="close">×</button></dialog>
+<section id="videos"><div class="wrap"><div class="label">Video library</div><div class="row"><h2>Genesis in action</h2><a class="more" href="https://www.youtube.com/playlist?list=PLGhTJ0cqV_HE">Full YouTube playlist ↗︎</a></div>
+<div class="grid"><a href="https://www.youtube.com/watch?v=0dZub8MHIAg&amp;list=PLGhTJ0cqV_HE"><span class="preview"><img src="https://i.ytimg.com/vi/0dZub8MHIAg/hqdefault.jpg" alt=""><b aria-hidden="true">▶︎</b><i>10:12</i></span><h3>How Genesis investigates problems overnight ↗︎</h3></a><a href="https://www.youtube.com/watch?v=Q9iJG_kbf_Y&amp;list=PLGhTJ0cqV_HE"><span class="preview"><img src="https://i.ytimg.com/vi/Q9iJG_kbf_Y/hqdefault.jpg" alt=""><b aria-hidden="true">▶︎</b><i>10:53</i></span><h3>Introducing Genesis Aeon ↗︎</h3></a></div><a class="row episode" href="https://www.youtube.com/watch?v=GYHx6qNooYU&amp;list=PLGhTJ0cqV_HE">29 December development update<span>12:24 &nbsp; ↗︎</span></a><a class="row episode" href="https://www.youtube.com/watch?v=IwbBGImbvEU&amp;list=PLGhTJ0cqV_HE">28 December development update<span>19:42 &nbsp; ↗︎</span></a><a class="row episode" href="https://www.youtube.com/watch?v=tegU3QWtF-Y&amp;list=PLGhTJ0cqV_HE">Genesis AI overview<span>5:15 &nbsp; ↗︎</span></a></div></section>
+<section id="inside"><div class="wrap split"><div><div class="label">Under the hood</div><h2>From a warning to a morning report</h2><p>Genesis runs on Arch Linux with a Rust init process and a Qt 6 desktop on Wayland. If the network drops, you can still use the mouse and keyboard.</p></div>
+<ol class="steps"><li><span class="num">01</span><div><h3>Guardian records the warning</h3><p>The Adaptive Brain keeps a searchable local record of startup events. Nyx compares recent boots with earlier ones to see whether the problem persists.</p></div></li>
+<li><span class="num">02</span><div><h3>Nyx asks a follow-up question</h3><p>With cloud review enabled, Nyx can ask GPT how to test a proposed fix. Genesis ranks the proposals and chooses from a fixed set of local tests.</p></div></li>
+<li><span class="num">03</span><div><h3>Genesis tests the idea overnight</h3><p>The optional lab runs one isolated QEMU virtual machine at a time, with at most two attempts per day. It keeps the measurements and discards the temporary disk changes.</p></div></li>
+<li><span class="num">04</span><div><h3>You decide what happens next</h3><p>Nyx Intelligence shows the comparison under Experiments. Approve further work, defer the decision or reject the proposal. Installation requires separate approval.</p></div></li></ol></div></section><section id="changelog"><div class="wrap"><div class="label">Development history</div><div class="row"><h2>Changelog</h2><input type="search" aria-label="Search stages" class="search" placeholder="Search by stage or feature"></div>
+<p id="count" aria-live="polite">138 stages · Newest first</p><div class="entries"><div class="entry"><span class="num">137</span> <strong>Experiments</strong> <p>Added Experiments to Nyx Intelligence. It compares measurements and lets users approve, defer or reject proposals. Approval records a decision only. The physical installation matched the QEMU build, and the first live check found no recorded runs.</p></div>
+<div class="entry"><span class="num">136</span> <strong>Genesis Home</strong> <p>Added an optional browser simulation with 20 virtual devices. Tested both enabled and disabled configurations in QEMU and verified the enabled installation on physical hardware.</p></div>
+<div class="entry"><span class="num">135</span> <strong>Proton Pass</strong> <p>Added the Proton Pass desktop launcher. The desktop app opened in QEMU and the physical installation passed verification. Browser autofill remained blocked.</p></div>
+<div class="entry"><span class="num">134</span> <strong>Focus tasks</strong> <p>Added an editable local to-do list to the Focus workspace, with Voice actions to add, complete and remove tasks. Tested persistence across a VM restart and verified the installed files.</p></div>
+<div class="entry"><span class="num">133</span> <strong>Nightly VM queue</strong> <p>Ranked proposals and merged duplicates. The overnight lab allows two attempts per day, one VM at a time. Controlled QEMU tests passed and the queue was installed on physical hardware.</p></div>
+<div class="entry"><span class="num">132</span> <strong>Boot comparisons</strong> <p>Nyx automatically compared two groups of three boots on physical hardware. All six showed warnings, so the comparison established recurrence without identifying a cause.</p></div>
+<div class="entry"><span class="num">131</span> <strong>Follow-up questions</strong> <p>Added a follow-up question for findings that still qualify after six hours. A manually requeued question received a reply on physical hardware.</p></div>
+<div class="entry"><span class="num">130</span> <strong>Credentials</strong> <p>Gave Nyx a protected credential service independent of the desktop keyring. Verified the installation after reboot and recorded an early network warning.</p></div>
+<div class="entry"><span class="num">129</span> <strong>WhatsApp</strong> <p>Restricted WhatsApp sleep replies to individual chats, with up to four replies per person. Offline tests and sign-in on physical hardware passed. Overnight delivery remained a separate check.</p></div>
+<div class="entry"><span class="num">128</span> <strong>Telegram</strong> <p>Limited Telegram sleep replies to one selected group and added local follow-ups. Offline QEMU tests passed and the installed files matched the build.</p></div>
+<div class="entry"><span class="num">127</span> <strong>Messaging</strong> <p>Added voice-controlled messaging and private sleep replies. Tested synthetic conversations offline in QEMU.</p></div>
+<div class="entry"><span class="num">126</span> <strong>Investigations</strong> <p>Nyx began investigating recurring Guardian warnings locally and proposing verification steps. QEMU and the first detailed hardware boot passed.</p></div>
+<div class="entry"><span class="num">125</span> <strong>Warning history</strong> <p>Added warning descriptions, recovery history and recurrence to reports. Introduced checks for missing change records. Verified in QEMU and on physical hardware.</p></div>
+<div class="entry"><span class="num">124</span> <strong>Guardian alerts</strong> <p>Connected Guardian notifications to Nyx. On physical hardware, all four test notices arrived and Guardian skipped the absent serial hardware.</p></div>
+<div class="entry"><span class="num">123</span> <strong>Supervision</strong> <p>Added private queue supervision, stale data checks and scheduled reporting.</p></div>
+<div class="entry"><span class="num">122</span> <strong>Worker status</strong> <p>Added worker status, fault notifications and validation feedback.</p></div>
+<div class="entry"><span class="num">121</span> <strong>Notes</strong> <p>Fixed opening newly created empty notes.</p></div>
+<div class="entry"><span class="num">120</span> <strong>Screen capture</strong> <p>Refined screenshot authorisation, decoding and map presentation.</p></div>
+<div class="entry"><span class="num">119</span> <strong>Maps</strong> <p>Added single-shot desktop capture, 256 KiB image transfers and interactive maps.</p></div>
+<div class="entry"><span class="num">118</span> <strong>Launcher</strong> <p>Updated launcher and microphone visuals.</p></div>
+<div class="entry"><span class="num">117</span> <strong>Voice waveform</strong> <p>Introduced the speaker-responsive Voice waveform.</p></div>
+<div class="entry"><span class="num">116</span> <strong>Planned</strong> <p>Proposed comparing a wider range of changes after testing the initial learning loop.</p></div>
+<div class="entry"><span class="num">115</span> <strong>Planned</strong> <p>Outlined review before deployment, rollback and feedback from physical hardware.</p></div>
+<div class="entry"><span class="num">114</span> <strong>Planned</strong> <p>Outlined morning reports. Stage 123 later added scheduled reporting.</p></div>
+<div class="entry"><span class="num">113</span> <strong>Worker recovery</strong> <p>Improved worker network recovery, item isolation and review acknowledgement.</p></div>
+<div class="entry"><span class="num">112</span> <strong>Self-knowledge</strong> <p>Updated self-knowledge about the feedback loop.</p></div>
+<div class="entry"><span class="num">111</span> <strong>Transfer integrity</strong> <p>Raised the transfer cap and corrected file reconstruction checks.</p></div>
+<div class="entry"><span class="num">110</span> <strong>Notes</strong> <p>Added New note in Files and revised Ask Gen receipt handling.</p></div>
+<div class="entry"><span class="num">109</span> <strong>Rescheduled</strong> <p>Moved the deployment review plan to Stage 115. No separate release appears in the project history.</p></div>
+<div class="entry"><span class="num">108</span> <strong>Rescheduled</strong> <p>Moved the morning report plan to Stage 114. No separate release appears in the project history.</p></div>
+<div class="entry"><span class="num">107</span> <strong>Comparisons</strong> <p>Tested matched comparisons of learning candidates.</p></div>
+<div class="entry"><span class="num">106</span> <strong>Nightly review</strong> <p>Added nightly review and access to dialogue evidence.</p></div>
+<div class="entry"><span class="num">105</span> <strong>GPT replies</strong> <p>Introduced the budgeted automatic GPT worker.</p></div>
+<div class="entry"><span class="num">104</span> <strong>Local model</strong> <p>Moved local inference to Qwen3 8B.</p></div>
+<div class="entry"><span class="num">103</span> <strong>Question quotas</strong> <p>Revised Nyx question quotas.</p></div>
+<div class="entry"><span class="num">102</span> <strong>Readability</strong> <p>Improved Nyx dashboard controls and report readability.</p></div>
+<div class="entry"><span class="num">101</span> <strong>Applications</strong> <p>Refined the Applications window.</p></div>
+<div class="entry"><span class="num">100</span> <strong>Nyx Intelligence</strong> <p>Added Nyx Intelligence in Applications.</p></div>
+<div class="entry"><span class="num">099</span> <strong>Evolution Reports</strong> <p>Introduced daily and on-demand Evolution Reports.</p></div>
+<div class="entry"><span class="num">098</span> <strong>Dialogue</strong> <p>Let Nyx ask questions and receive replies, with pause controls, expiry and usage tracking.</p></div>
+<div class="entry"><span class="num">097</span> <strong>Lessons</strong> <p>Added reviewable task lessons with exact-match recall.</p></div>
+<div class="entry"><span class="num">096</span> <strong>Contextual recall</strong> <p>Added scoped contextual recall with reviewed Nyx evidence.</p></div>
+<div class="entry"><span class="num">095</span> <strong>Task controls</strong> <p>Restored missing lifecycle controls and fixed stale tool-search fields.</p></div>
+<div class="entry"><span class="num">094</span> <strong>Task history</strong> <p>Recorded task outcomes and limited recall to the relevant scope.</p></div>
+<div class="entry"><span class="num">093</span> <strong>Private uploads</strong> <p>Queued private snapshots without browser or microphone actions.</p></div>
+<div class="entry"><span class="num">092</span> <strong>Voice isolation</strong> <p>Isolated Ask Gen from Voice controls.</p></div>
+<div class="entry"><span class="num">091</span> <strong>Voice reset</strong> <p>Added a manual Voice standby reset.</p></div>
+<div class="entry"><span class="num">090</span> <strong>YouTube</strong> <p>Added YouTube playback and downloads via Neural Pathway.</p></div>
+<div class="entry"><span class="num">089</span> <strong>Image handoff</strong> <p>Refined Ask Gen image handoff.</p></div>
+<div class="entry"><span class="num">088</span> <strong>Guardian</strong> <p>Added Guardian Voice recovery.</p></div>
+<div class="entry"><span class="num">087</span> <strong>Boot timing</strong> <p>Made boot timing evidence available to Voice.</p></div>
+<div class="entry"><span class="num">086</span> <strong>Local skills</strong> <p>Introduced a registry for local conversational skills.</p></div>
+<div class="entry"><span class="num">085</span> <strong>Nyx model</strong> <p>Restored a pinned Nyx model and checked coexistence with Voice.</p></div>
+<div class="entry"><span class="num">084</span> <strong>Voice shortcut</strong> <p>Added the global Alt+Space shortcut for Voice.</p></div>
+<div class="entry"><span class="num">083</span> <strong>Download worker</strong> <p>Separated the background image download worker from sign-in.</p></div>
+<div class="entry"><span class="num">082</span> <strong>Image import</strong> <p>Accelerated generated-image import with a browser path and chunk fallback.</p></div>
+<div class="entry"><span class="num">081</span> <strong>Gen Sketch</strong> <p>Added Gen Sketch and limits on the images sent back to the desktop.</p></div>
+<div class="entry"><span class="num">080</span> <strong>Audio mixing</strong> <p>Mixed system output with microphone capture for recordings.</p></div>
+<div class="entry"><span class="num">079</span> <strong>Screen recording</strong> <p>Added main-display recording and a recording indicator.</p></div>
+<div class="entry"><span class="num">078</span> <strong>Transfer recovery</strong> <p>Added resumable Ask Gen transfers.</p></div>
+<div class="entry"><span class="num">077</span> <strong>Browser isolation</strong> <p>Refined desktop controls and isolated browser settings from Voice.</p></div>
+<div class="entry"><span class="num">076</span> <strong>Knowledge checks</strong> <p>Refreshed the knowledge catalogue and added its milestone check.</p></div>
+<div class="entry"><span class="num">075</span> <strong>File transfer</strong> <p>Transferred binary files from fixed snapshots and gave Ask Gen its own queue.</p></div>
+<div class="entry"><span class="num">074</span> <strong>System map</strong> <p>Added the live system map and application launch tool.</p></div>
+<div class="entry"><span class="num">073</span> <strong>Desktop shortcuts</strong> <p>Added browser history, native PDF viewing and a minimise shortcut.</p></div>
+<div class="entry"><span class="num">072</span> <strong>Image handoff</strong> <p>Improved Ask Gen handoff and redacted diagnostics.</p></div>
+<div class="entry"><span class="num">071</span> <strong>Gmail sign-in</strong> <p>Explored native Gmail sign-in options. This stage covered preparation only.</p></div>
+<div class="entry"><span class="num">070</span> <strong>Calendar sync</strong> <p>Refreshed calendar subscriptions directly.</p></div>
+<div class="entry"><span class="num">069</span> <strong>Ask Gen</strong> <p>Removed a redundant Ask Gen confirmation.</p></div>
+<div class="entry"><span class="num">068</span> <strong>Neural Network</strong> <p>Added solution lookup and renamed the settings area Neural Network.</p></div>
+<div class="entry"><span class="num">067</span> <strong>Guest access</strong> <p>Consolidated local access under the guest account with time-limited approvals.</p></div>
+<div class="entry"><span class="num">066</span> <strong>Playback</strong> <p>Refined input readiness checks and playback release timing.</p></div>
+<div class="entry"><span class="num">065</span> <strong>Idle recovery</strong> <p>Tested short playback during Voice startup after idle.</p></div>
+<div class="entry"><span class="num">064</span> <strong>Permissions</strong> <p>Added input discovery and permission rejection diagnostics.</p></div>
+<div class="entry"><span class="num">063</span> <strong>Microphone warm-up</strong> <p>Warmed the selected ALSA input on explicit activation.</p></div>
+<div class="entry"><span class="num">062</span> <strong>Startup tracing</strong> <p>Logged capture transitions and removed forced retries during initial capture.</p></div>
+<div class="entry"><span class="num">061</span> <strong>Audio readiness</strong> <p>Added a private audio socket and input/output checks before Voice start.</p></div>
+<div class="entry"><span class="num">060</span> <strong>Capture recovery</strong> <p>Recovered from brief microphone dropouts while keeping the prepared browser page open.</p></div>
+<div class="entry"><span class="num">059</span> <strong>Input recovery</strong> <p>Retried Voice startup when an input stream closed too soon.</p></div>
+<div class="entry"><span class="num">058</span> <strong>Report design</strong> <p>Adjusted the report backdrop.</p></div>
+<div class="entry"><span class="num">057</span> <strong>Ask Gen</strong> <p>Introduced Ask Gen background image upload.</p></div>
+<div class="entry"><span class="num">056</span> <strong>Reports</strong> <p>Added downloads and report presentation.</p></div>
+<div class="entry"><span class="num">055</span> <strong>Desktop</strong> <p>Refined the desktop interface.</p></div>
+<div class="entry"><span class="num">054</span> <strong>PipeWire</strong> <p>Traced PipeWire capture transitions.</p></div>
+<div class="entry"><span class="num">053</span> <strong>Browser input</strong> <p>Traced browser input discovery.</p></div>
+<div class="entry"><span class="num">052</span> <strong>Microphone</strong> <p>Bounded microphone startup retries.</p></div>
+<div class="entry"><span class="num">051</span> <strong>Diagnostics</strong> <p>Added consented Voice diagnostics.</p></div>
+<div class="entry"><span class="num">050</span> <strong>Development access</strong> <p>Added persistent development access and removed the old launcher workflow.</p></div>
+<div class="entry"><span class="num">049</span> <strong>Standby</strong> <p>Kept Voice in standby until explicitly activated.</p></div>
+<div class="entry"><span class="num">048</span> <strong>Update approval</strong> <p>Added Neural Pathway update approval.</p></div>
+<div class="entry"><span class="num">047</span> <strong>Power menu</strong> <p>Added Restart to the power menu.</p></div>
+<div class="entry"><span class="num">046</span> <strong>Voice recovery</strong> <p>Added Voice capture verification and stalled startup recovery.</p></div>
+<div class="entry"><span class="num">045</span> <strong>Task mode</strong> <p>Added the confined Task shell.</p></div>
+<div class="entry"><span class="num">044</span> <strong>Local Commander</strong> <p>Integrated Genesis Local Commander and added desktop controls for switching modes.</p></div>
+<div class="entry"><span class="num">043</span> <strong>Media</strong> <p>Added user file management and native media controls.</p></div>
+<div class="entry"><span class="num">042</span> <strong>Image search</strong> <p>Added public image retrieval in Task mode.</p></div>
+<div class="entry"><span class="num">041</span> <strong>Connection profiles</strong> <p>Added encrypted connection import and Elves settings.</p></div>
+<div class="entry"><span class="num">040</span> <strong>File approval</strong> <p>Added per-request approval for vault file creation.</p></div>
+<div class="entry"><span class="num">039</span> <strong>Personal vault</strong> <p>Introduced an encrypted personal vault and local approval dialog.</p></div>
+<div class="entry"><span class="num">038</span> <strong>Power</strong> <p>Added terminal power commands on the recovery boot path.</p></div>
+<div class="entry"><span class="num">037</span> <strong>Attachments</strong> <p>Added assistant desktop capture and private attachments.</p></div>
+<div class="entry"><span class="num">036</span> <strong>Notes</strong> <p>Added tabbed Notes, window controls, regional settings and dashboard connectors.</p></div>
+<div class="entry"><span class="num">035</span> <strong>Browser</strong> <p>Refined browser tabs and navigation.</p></div>
+<div class="entry"><span class="num">034</span> <strong>Native services</strong> <p>Improved native networking, microphone permission, keyring storage and Commander startup.</p></div>
+<div class="entry"><span class="num">033</span> <strong>First hardware boot</strong> <p>Prepared the physical installation with Secure Boot and development tools. The first physical boot hit a kernel panic when the init process failed, prompting a separate recovery image.</p></div>
+<div class="entry"><span class="num">032</span> <strong>Conversation</strong> <p>Kept a persistent assistant project conversation.</p></div>
+<div class="entry"><span class="num">031</span> <strong>Self-knowledge</strong> <p>Introduced a curated self-knowledge catalogue.</p></div>
+<div class="entry"><span class="num">030</span> <strong>Refresh</strong> <p>Made dashboard refresh event driven.</p></div>
+<div class="entry"><span class="num">029</span> <strong>Daily dashboard</strong> <p>Built the daily dashboard on another virtual desktop.</p></div>
+<div class="entry"><span class="num">028</span> <strong>Calendar</strong> <p>Added a clock calendar overlay and private calendar import.</p></div>
+<div class="entry"><span class="num">027</span> <strong>Pointer</strong> <p>Refined desktop panels and pointer design.</p></div>
+<div class="entry"><span class="num">026</span> <strong>Software tools</strong> <p>Separated the development toolkit from the browser, media player, file conversion and software management tools.</p></div>
+<div class="entry"><span class="num">025</span> <strong>Window switching</strong> <p>Added persistent display controls, power, Bluetooth and window switching.</p></div>
+<div class="entry"><span class="num">024</span> <strong>Hardware settings</strong> <p>Improved Control Centre layout and hardware settings.</p></div>
+<div class="entry"><span class="num">023</span> <strong>Control Centre</strong> <p>Introduced Control Centre, conversation preferences and startup controls.</p></div>
+<div class="entry"><span class="num">022</span> <strong>Panels</strong> <p>Refined panels and graphical preview login.</p></div>
+<div class="entry"><span class="num">021</span> <strong>Voice startup</strong> <p>Restored bounded Voice prewarming and added desktop controls.</p></div>
+<div class="entry"><span class="num">020</span> <strong>Audio input</strong> <p>Refined the radial menu and verified the PipeWire input path.</p></div>
+<div class="entry"><span class="num">019</span> <strong>Radial menu</strong> <p>Added the radial application menu and dedicated microphone activation.</p></div>
+<div class="entry"><span class="num">018</span> <strong>Visual design</strong> <p>Added Questrial, translucent panels and an overlay gallery.</p></div>
+<div class="entry"><span class="num">017</span> <strong>Photos</strong> <p>Introduced Photos with graphical tests.</p></div>
+<div class="entry"><span class="num">016</span> <strong>File manager</strong> <p>Expanded file management and the shared desktop theme.</p></div>
+<div class="entry"><span class="num">015</span> <strong>Files</strong> <p>Added Genesis Files.</p></div>
+<div class="entry"><span class="num">014</span> <strong>Learning</strong> <p>Expanded learning from verified evidence and tested recovery.</p></div>
+<div class="entry"><span class="num">013</span> <strong>Nyx</strong> <p>Introduced bounded local Nyx inference, the watcher and journal.</p></div>
+<div class="entry"><span class="num">012</span> <strong>Evidence</strong> <p>Connected Guardian observations and approved task outcomes to the Brain.</p></div>
+<div class="entry"><span class="num">011</span> <strong>Voice controls</strong> <p>Moved Voice controls into Qt and tested hidden browser recovery.</p></div>
+<div class="entry"><span class="num">010</span> <strong>Adaptive Brain</strong> <p>Introduced the local Adaptive Brain and its SQLite evidence store.</p></div>
+<div class="entry"><span class="num">009</span> <strong>Connectivity</strong> <p>Worked on keeping the assistant connected between sessions.</p></div>
+<div class="entry"><span class="num">008</span> <strong>Voice</strong> <p>Added browser-based Voice and audio integration.</p></div>
+<div class="entry"><span class="num">007</span> <strong>Elves</strong> <p>Connected the Elves bridge to local tools and scoped tasks.</p></div>
+<div class="entry"><span class="num">006</span> <strong>Qt shell</strong> <p>Built the native Qt shell.</p></div>
+<div class="entry"><span class="num">005</span> <strong>Desktop session</strong> <p>Set up the graphical user session.</p></div>
+<div class="entry"><span class="num">004</span> <strong>Graphics</strong> <p>Prepared the Wayland desktop and graphics stack.</p></div>
+<div class="entry"><span class="num">003</span> <strong>Connectivity</strong> <p>Added network management and audio connectivity checks.</p></div>
+<div class="entry"><span class="num">002</span> <strong>Recovery</strong> <p>Added encrypted storage, snapshots, rollback and restore tests.</p></div>
+<div class="entry"><span class="num">001</span> <strong>Core system</strong> <p>Assembled the core system and early userspace around a Rust init process. Guardian began monitoring startup and service recovery.</p></div>
+<div class="entry"><span class="num">000</span> <strong>Kernel</strong> <p>Built a lean kernel candidate for the first hardware tests.</p></div></div>
+<div class="row bar"><button id="show" hidden>Show more</button><a href="https://github.com/Brokenm4n/Genesis-AIOS/blob/main/CHANGELOG.md">Full log on GitHub ↗︎</a></div></div></section>
+<section id="roadmap"><div class="wrap split"><div><div class="label">Planned work</div><h2>Roadmap to 1.0</h2><p>Stage 137 brought the experiment dashboard to Nyx Intelligence. The next step is to observe several nights of unattended operation before moving on to performance and recovery testing.</p></div><div><div class="milestone"><span class="num">138</span><div><h3>Guardian and Nyx stability</h3><p>Observe unattended runs over several days. Check skipped experiments, retry limits and recovery after interruptions.</p></div></div><div class="milestone"><span class="num">139</span><div><h3>Performance and resource use</h3><p>Measure boot time, idle CPU use, memory, storage and Voice response times against a baseline.</p></div></div><div class="milestone"><span class="num">140</span><div><h3>Backup and recovery</h3><p>Verify the backup destination and practise restoring a system and rolling back updates on disposable disks.</p></div></div><div class="milestone"><span class="num">141</span><div><h3>Full system audit</h3><p>Review permissions, dependencies, startup, recovery and assumptions about hardware and disk layouts.</p></div></div><div class="milestone"><span class="num">142</span><div><h3>Portable installer</h3><p>Let users choose where Genesis, its working files and backups live. Test different disk layouts and missing or full drives.</p></div></div><div class="milestone"><span class="num">143</span><div><h3>Genesis 1.0 release candidate</h3><p>Freeze the candidate build, repeat regression and recovery tests, and document outstanding hardware checks.</p></div></div></div></div></section></main>
+<footer><div class="wrap"><strong>Genesis · Aeon</strong><a href="https://github.com/Brokenm4n/Genesis-AIOS/issues/new">Suggest a use case ↗︎</a><a href="#top">Back to top ↑</a></div></footer>
+<script>
+const $=q=>document.querySelector(q),shots=[['launcher.webp','Radial launcher'],['controls.webp','Control Centre']];
+let i=0;
+function change(){i=1-i;$('#desktopImg').src=shots[i][0];$('#desktopImg').alt='Genesis desktop · '+shots[i][1];$('#caption').textContent='0'+(i+1)+' / 02  ·  '+shots[i][1]}
+document.querySelectorAll('.controls button').forEach(b=>b.onclick=change);
+const d=$('dialog');$('.shot').onclick=()=>{$('dialog img').src=shots[i][0];$('dialog img').alt=$('#desktopImg').alt;d.showModal()};
+d.onclick=()=>d.close();
+const entries=[...document.querySelectorAll('.entry')],query=$('.search'),more=$('#show');let limit=5;
+function update(){let n=0;const text=query.value.toLowerCase().trim();for(const e of entries){let found=e.textContent.toLowerCase().includes(text);if(found)n++;e.hidden=!found||n>limit}
+$('#count').textContent=n?'Showing '+Math.min(n,limit)+' of '+n+(n===1?' stage':' stages')+' · Newest first':'No stages found. Try “Voice” or “137”.';
+more.hidden=n<=limit;more.textContent='Show '+Math.min(10,n-limit)+' more ↓'}
+more.onclick=()=>{limit+=10;update()};query.oninput=()=>{limit=5;update()};update()
+</script></body></html>
