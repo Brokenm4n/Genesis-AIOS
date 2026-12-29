@@ -12,13 +12,19 @@
 
 I started Genesis with a question. Could I ask my computer why it keeps showing the same warning at startup, then wake up to a tested suggestion for fixing it?
 
-Genesis runs on an HP Elite Mini 800 G9. It combines Arch Linux, a Rust init process and a Qt 6 desktop on Wayland. Voice is the main way I use it, and the keyboard and mouse still work offline.
+Genesis runs on physical hardware and combines Arch Linux, a Rust init process and a Qt 6 desktop on Wayland. Voice is the main way I use it, and the keyboard and mouse still work offline.
 
 **Aeon · Stage 137** · This public development journal follows the working system and its experiments. The source tree is private and there’s no public installer yet.
 
 ## Watch the demos
 
-[**Watch the Genesis playlist on YouTube ↗**](https://youtube.com/playlist?list=PLGhTJ0cqV_HE&si=52Hu_ZATdoqKah6-)
+| [![How Genesis investigates problems overnight](https://i.ytimg.com/vi/0dZub8MHIAg/hqdefault.jpg)](https://www.youtube.com/watch?v=0dZub8MHIAg&list=PLGhTJ0cqV_HE) | [![Introducing Genesis Aeon](https://i.ytimg.com/vi/Q9iJG_kbf_Y/hqdefault.jpg)](https://www.youtube.com/watch?v=Q9iJG_kbf_Y&list=PLGhTJ0cqV_HE) |
+| :--- | :--- |
+| [How Genesis investigates problems overnight](https://www.youtube.com/watch?v=0dZub8MHIAg&list=PLGhTJ0cqV_HE) · 10:12 | [Introducing Genesis Aeon](https://www.youtube.com/watch?v=Q9iJG_kbf_Y&list=PLGhTJ0cqV_HE) · 10:53 |
+
+**More videos** · [29 December development update](https://www.youtube.com/watch?v=GYHx6qNooYU&list=PLGhTJ0cqV_HE) · 12:24 · [28 December development update](https://www.youtube.com/watch?v=IwbBGImbvEU&list=PLGhTJ0cqV_HE) · 19:42 · [Genesis AI overview](https://www.youtube.com/watch?v=tegU3QWtF-Y&list=PLGhTJ0cqV_HE) · 5:15
+
+[**Watch the full Genesis playlist on YouTube ↗**](https://www.youtube.com/playlist?list=PLGhTJ0cqV_HE)
 
 ## What happens overnight?
 
@@ -72,7 +78,7 @@ flowchart TD
 
 I changed one byte in 16 of 32 blocks without changing their size. In four paired QEMU trials, a size check missed all 16 damaged blocks every time. A SHA-256 checksum caught all 16.
 
-That was a controlled test with a simulated schedule and GPT response. The new Experiments view is now installed on the HP. The next milestone is to see how it handles an unattended night, including nights when nothing qualifies for testing.
+That was a controlled test with a simulated schedule and GPT response. The new Experiments view is now installed on physical hardware. The next milestone is to see how it handles an unattended night, including nights when nothing qualifies for testing.
 
 ### 30 December 2026 · A house you can control by voice
 

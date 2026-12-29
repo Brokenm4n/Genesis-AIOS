@@ -10,25 +10,25 @@ Genesis began as Aeon, the name now used for its first release. This public log 
 
 | Stage | Area | What changed |
 | ---: | --- | --- |
-| 137 | Experiments | Added Experiments to Nyx Intelligence. It compares measurements and lets users approve, defer or reject proposals. Approval records a decision only. The HP installation matched the QEMU build, and the first live check found no recorded runs. |
-| 136 | Genesis Home | Added an optional browser simulation with 20 virtual devices. Tested both enabled and disabled configurations in QEMU and verified the enabled installation on the HP. |
-| 135 | Proton Pass | Added the Proton Pass desktop launcher. The desktop app opened in QEMU and the HP installation passed verification. Browser autofill remained blocked. |
+| 137 | Experiments | Added Experiments to Nyx Intelligence. It compares measurements and lets users approve, defer or reject proposals. Approval records a decision only. The physical installation matched the QEMU build, and the first live check found no recorded runs. |
+| 136 | Genesis Home | Added an optional browser simulation with 20 virtual devices. Tested both enabled and disabled configurations in QEMU and verified the enabled installation on physical hardware. |
+| 135 | Proton Pass | Added the Proton Pass desktop launcher. The desktop app opened in QEMU and the physical installation passed verification. Browser autofill remained blocked. |
 | 134 | Focus tasks | Added an editable local to-do list to the Focus workspace, with Voice actions to add, complete and remove tasks. Tested persistence across a VM restart and verified the installed files. |
-| 133 | Nightly VM queue | Ranked proposals and merged duplicates. The overnight lab allows two attempts per day, one VM at a time. Controlled QEMU tests passed and the queue was installed on the HP. |
-| 132 | Boot comparisons | Nyx automatically compared two groups of three boots on the HP. All six showed warnings, so the comparison established recurrence without identifying a cause. |
-| 131 | Follow-up questions | Added a follow-up question for findings that still qualify after six hours. A manually requeued question received a reply on the HP. |
+| 133 | Nightly VM queue | Ranked proposals and merged duplicates. The overnight lab allows two attempts per day, one VM at a time. Controlled QEMU tests passed and the queue was installed on physical hardware. |
+| 132 | Boot comparisons | Nyx automatically compared two groups of three boots on physical hardware. All six showed warnings, so the comparison established recurrence without identifying a cause. |
+| 131 | Follow-up questions | Added a follow-up question for findings that still qualify after six hours. A manually requeued question received a reply on physical hardware. |
 | 130 | Credentials | Gave Nyx a protected credential service independent of the desktop keyring. Verified the installation after reboot and recorded an early network warning. |
 
 ## Voice, Guardian and messaging
 
 | Stage | Area | What changed |
 | ---: | --- | --- |
-| 129 | WhatsApp | Restricted WhatsApp sleep replies to individual chats, with up to four replies per person. Offline tests and sign-in on the HP passed. Overnight delivery remained a separate check. |
+| 129 | WhatsApp | Restricted WhatsApp sleep replies to individual chats, with up to four replies per person. Offline tests and sign-in on physical hardware passed. Overnight delivery remained a separate check. |
 | 128 | Telegram | Limited Telegram sleep replies to one selected group and added local follow-ups. Offline QEMU tests passed and the installed files matched the build. |
 | 127 | Messaging | Added voice-controlled messaging and private sleep replies. Tested synthetic conversations offline in QEMU. |
 | 126 | Investigations | Nyx began investigating recurring Guardian warnings locally and proposing verification steps. QEMU and the first detailed hardware boot passed. |
-| 125 | Warning history | Added warning descriptions, recovery history and recurrence to reports. Introduced checks for missing change records. Verified in QEMU and on the HP. |
-| 124 | Guardian alerts | Connected Guardian notifications to Nyx. On the HP, all four test notices arrived and Guardian skipped the absent serial hardware. |
+| 125 | Warning history | Added warning descriptions, recovery history and recurrence to reports. Introduced checks for missing change records. Verified in QEMU and on physical hardware. |
+| 124 | Guardian alerts | Connected Guardian notifications to Nyx. On physical hardware, all four test notices arrived and Guardian skipped the absent serial hardware. |
 | 123 | Supervision | Added private queue supervision, stale data checks and scheduled reporting. |
 | 122 | Worker status | Added worker status, fault notifications and validation feedback. |
 | 121 | Notes | Fixed opening newly created empty notes. |
@@ -139,7 +139,7 @@ Genesis began as Aeon, the name now used for its first release. This public log 
 | 036 | Notes | Added tabbed Notes, window controls, regional settings and dashboard connectors. |
 | 035 | Browser | Refined browser tabs and navigation. |
 | 034 | Native services | Improved native networking, microphone permission, keyring storage and Commander startup. |
-| 033 | First hardware boot | Prepared the HP installation with Secure Boot and development tools. The first physical boot hit a kernel panic when the init process failed, prompting a separate recovery image. |
+| 033 | First hardware boot | Prepared the physical installation with Secure Boot and development tools. The first physical boot hit a kernel panic when the init process failed, prompting a separate recovery image. |
 | 032 | Conversation | Kept a persistent assistant project conversation. |
 | 031 | Self-knowledge | Introduced a curated self-knowledge catalogue. |
 | 030 | Refresh | Made dashboard refresh event driven. |
@@ -177,4 +177,4 @@ Genesis began as Aeon, the name now used for its first release. This public log 
 | 003 | Connectivity | Added network management and audio connectivity checks. |
 | 002 | Recovery | Added encrypted storage, snapshots, rollback and restore tests. |
 | 001 | Core system | Assembled the core system and early userspace around a Rust init process. Guardian began monitoring startup and service recovery. |
-| 000 | Kernel | Built a lean kernel candidate for the Elite Mini G9. |
+| 000 | Kernel | Built a lean kernel candidate for the first hardware tests. |
